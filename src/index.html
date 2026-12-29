@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>洪崖洞 · 嘉陵夜色</title>
+<style>
+:root{color-scheme:dark;--ink:#fff1d8;--gold:#e8bc7e;--bg:#0d1119ed;--line:#f7d8a631;--pad:clamp(16px,3vw,58px);--foot:max(26px,4vh,env(safe-area-inset-bottom));--script:'STXingkai','华文行楷','STKaiti','KaiTi',serif}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;height:100%;width:100%;color:var(--ink);background:#040710;font:14px/1.5 "Microsoft YaHei",system-ui,sans-serif;user-select:none}
+canvas{display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+button,select,summary{cursor:pointer;color:inherit;font:inherit}
+button{padding:0;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .16s,color .16s}
+button:hover,select:hover,summary:hover{color:var(--gold)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.36;cursor:default}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+[hidden],.clean header,.clean aside,.clean #dock,.clean #zoomBar,.clean #lane,.clean #tip,.clean #status{display:none!important}
+#cover{display:grid;place-items:center;position:fixed;inset:0;z-index:15;background:#070a13;letter-spacing:.24em;text-align:center}
+#cover span{display:block;margin:0 auto 17px;width:62px;height:2px;background:var(--gold);animation:breath 1.4s infinite alternate}
+@keyframes breath{to{transform:scaleX(.36);opacity:.4}}
+.ready #cover{display:none}
+header,aside,#dock,#reveal,#zoomBar,#lane,#tip,#status{position:fixed;z-index:3}
+header{top:var(--pad);left:var(--pad);pointer-events:none;text-shadow:0 1px 12px #000}
+h1{font:400 clamp(32px,3.2vw,54px)/1 var(--script);margin:0;display:flex;align-items:center;letter-spacing:.094em}
+h1 b{font:13px/1 'STKaiti','KaiTi',serif;writing-mode:vertical-rl;background:#a73221;color:#fff0d4;padding:4px 2px;letter-spacing:.078em;border:1px solid #edbea1a1;border-radius:2px;text-shadow:none}
+.sub{font:10px/1.4 Georgia,serif;color:#ebd8b8;letter-spacing:.33em;margin:10px 0 0 3px}
+aside{top:var(--pad);right:var(--pad);display:flex;align-items:center;gap:6px}
+aside button,#reveal{width:39px;height:39px;border-radius:50%;background:#0c101a8f;backdrop-filter:blur(10px);border:1px solid #efd9b11c}
+#showFilm{width:auto;padding:0 16px;border-radius:30px;border-color:#f6d5a052;letter-spacing:.11em;font-size:13px;color:#ffdfad}
+#showFilm:hover{background:#44311fdd;color:white}
+#showFilm svg{width:14px}
+#reveal{display:none;right:var(--pad);top:var(--pad);opacity:.18}
+.clean #reveal{display:flex}
+.clean #reveal:hover,.clean #reveal:focus{opacity:1}
+#dock,#zoomBar,#lane,#tip,#status{display:flex;align-items:center;border-radius:40px;background:var(--bg);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 9px 36px #0005}
+#dock,#lane,#tip{left:50%;transform:translateX(-50%)}
+#dock{bottom:var(--foot);padding:5px;gap:2px}
+nav{display:flex;gap:2px}
+nav button,#more{font-size:14px;letter-spacing:.098em;padding:0 clamp(13px,1.48vw,30px);height:41px;border-radius:26px;color:#e9dfd0}
+nav button:nth-child(n+5){display:none}
+nav button:hover,#more:hover{background:#ffffff13}
+nav button[aria-current=true],#more.on{background:#e8c08b;color:#251809}
+#more svg{width:17px}
+#more{color:#f5cd9c}
+#zoomBar{bottom:calc(var(--foot) + 4px);right:var(--pad);padding:2px 4px}
+#zoomBar button{width:34px;height:36px;font:21px/1 system-ui}
+#zoomBar #ratio{min-width:45px;width:auto;font:14px Georgia,sans-serif}
+#status{bottom:calc(var(--foot) + 6px);left:var(--pad);padding:8px 15px;color:#eed4a5;letter-spacing:.08em;font-size:13px}
+#lane{bottom:calc(var(--foot) + 68px);gap:12px;padding:6px 19px 6px 8px}
+#laneSwap{font-size:13px;padding:5px 13px;color:#efc591;background:#f3d49718;border-radius:26px}
+#laneMark{font-size:12px;min-width:57px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#laneRange{width:min(33vw,355px);cursor:ew-resize;accent-color:var(--gold)}
+#tip{top:calc(var(--pad) + 58px);white-space:nowrap;text-align:center;color:#fff1d5;padding:9px 17px;opacity:0;pointer-events:none;transition:opacity .3s;font-size:13px}
+dialog{color:var(--ink);background:#10151ef7;backdrop-filter:blur(28px);border:1px solid var(--line);box-shadow:0 20px 70px #0009;border-radius:22px;padding:0}
+dialog::backdrop{background:#0006}
+#views{margin:auto var(--pad) auto auto;width:min(424px,calc(100vw - 30px));max-height:min(830px,calc(100dvh - 28px));overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b28b5a66 transparent}
+.panel-title{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#10151efc;z-index:2;padding:19px 21px 12px}
+.panel-title h2{margin:0;font:26px/1.35 'STKaiti','KaiTi',serif;letter-spacing:.12em}
+.dismiss{height:33px;width:33px;border:1px solid var(--line);border-radius:50%}
+.drawerBody{padding:3px 21px 20px}
+#gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#gallery button{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffff12;border-radius:10px;aspect-ratio:2.1;width:100%;text-align:left;align-items:end;justify-content:start;padding:9px 11px;text-shadow:1px 2px 3px #000;font-size:13px;letter-spacing:.055em}
+#gallery button:hover,#gallery button.active,.modes button.active{border-color:#ebbd7e;color:#ffdfaf}
+#gallery button:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#07101c00 15%,#06101cac 93%)}
+#gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+#gallery button:hover img{transform:scale(1.07)}
+.drawerBody h3,.drawerBody label{margin:18px 0 8px;display:block;font-weight:400;color:#d6b98f;font-size:12px;letter-spacing:.14em}
+.modes,.actions{display:flex;align-items:center;gap:8px}
+.modes button,#districtPicker{font-size:13px;color:#f4e6d7;padding:9px 4px;border:1px solid #edd6b12b;border-radius:9px;background:#ffffff06;flex:1}
+.modes button:hover{background:#ffd5911a}
+#districtPicker,#districtPicker[hidden]{display:block!important;width:100%;padding:10px 9px;background:#1e2430}
+#districtPicker option,#districtPicker optgroup{background:#141924;color:#fff0d8}
+.actions{margin-top:19px;border-top:1px solid var(--line);padding-top:15px;justify-content:space-around}
+.actions button{font-size:13px;padding:3px}
+.actions svg{width:17px}
+.actions [aria-pressed=true]{color:var(--gold)}
+.guide{color:#b6b6ba;font-size:12px;margin:12px 0 0;line-height:1.9;text-align:center}
+#cinema{width:96vw;max-width:1880px;max-height:96dvh;background:#000;border:0;border-radius:10px;overflow:hidden}
+#cinema{transform-origin:0 0;backdrop-filter:none}
+#cinema::backdrop{background:#010208f5}
+#cinema.landing{animation:arrive 1.39s cubic-bezier(.5,0,.23,1) both;pointer-events:none}
+#cinema.landing::backdrop{animation:water 1.31s ease both}
+#cinema.landing #exitFilm{display:none}
+.arriving :is(header,aside,#dock,#zoomBar,#reveal){animation:returnUI 1.68s both}
+@keyframes arrive{0%{transform:none;opacity:1}65%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--zoom));opacity:0}}
+@keyframes water{0%,48%{background:#050a12}100%{background:transparent}}
+@keyframes returnUI{0%,80%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#cinema.landing{animation:leave .92s both}@keyframes leave{to{opacity:0}}}
+video{display:block;width:100%;max-height:94dvh;background:#000}
+#exitFilm{position:absolute;top:12px;right:12px;background:#0009;z-index:5}
+@media(max-width:950px){#status{display:none!important}#zoomBar{bottom:calc(var(--foot) + 68px);right:var(--pad);flex-direction:column-reverse;padding:4px 0}#lane{max-width:calc(100vw - 150px)}#laneRange{min-width:0}#tip{top:105px}}
+@media(max-width:620px){
+ :root{--foot:max(14px,env(safe-area-inset-bottom))}
+ h1{font-size:29px}h1 b{font-size:10px}.sub{font-size:8px;margin-top:6px;letter-spacing:.24em}
+ #dock{gap:0;width:calc(100vw - 24px);padding:4px}nav{flex:4;gap:0}
+ nav button,#more{padding:0;font-size:clamp(11px,3.3vw,14px);height:39px;letter-spacing:0}
+ nav button,#more{flex:1}
+ #more{gap:3px}#more svg{width:13px}
+ aside{gap:4px}aside button,#reveal{width:32px;height:32px}
+ aside svg{width:16px}
+ #showFilm{padding:0 9px;font-size:11px;gap:3px}
+ #zoomBar{bottom:calc(var(--foot) + 63px);right:12px}
+ #zoomBar #ratio{min-width:39px}
+ #lane{max-width:calc(100vw - 91px);left:14px;transform:none;padding:5px 9px 5px 6px;gap:6px}
+ #laneSwap{font-size:12px;padding:5px 8px}#laneMark{display:none}#laneRange{width:45vw;min-width:54px}
+ #tip{top:78px;max-width:95vw;white-space:normal;width:max-content}
+ #views{margin:auto auto 13px}
+ .drawerBody{padding:3px 15px 17px}
+ #gallery{gap:7px}#gallery button{padding:6px 8px}
+ .panel-title{padding:13px 17px}
+}
+@media(max-height:520px){:root{--pad:13px;--foot:12px}h1{font-size:27px}.sub{display:none}#tip{top:60px}#lane{bottom:71px}}
+@media(max-width:365px){#showFilm span{display:none}#showFilm{width:33px}aside button{width:31px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas aria-label="可交互的洪崖洞夜景，鼠标拖动环视，滚轮缩放"></canvas>
+<div id="cover"><div><span></span><div id="progress">正在点亮山城</div></div></div>
+<header><h1>嘉陵夜色<b>重庆</b></h1><div class="sub">洪崖洞　·　HONGYA CAVE</div></header>
+
+<div id="dock"><nav aria-label="观景机位"><button>江上全景</button><button>滴翠崖</button><button>千厮门桥</button><button>空中俯瞰</button><button>实景同角</button><button>檐下灯火</button><button>近照同角</button><button>穿楼巷</button></nav><button id="more" aria-label="更多视角与路线" aria-haspopup="dialog" aria-controls="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>更多</button></div>
+<div id="lane" hidden><button id="laneSwap">⇄ 上街</button><span id="laneMark">入巷</span><input type="range" min="0" max="1000" value="0" id="laneRange" aria-label="穿楼巷漫步进度"></div>
+<aside aria-label="场景工具">
+<button id="showFilm" hidden title="播放宣传片"><svg viewBox="0 0 24 24"><path d="M5 3L21 12 5 21Z" fill="currentColor" stroke="none"/></svg><span>看影片</span></button><button id="pause" title="暂停动态 · 空格"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+
+
+<button id="screen" title="全屏 · F"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<button id="hide" title="隐藏控件 · H"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</aside>
+<div id="zoomBar" aria-label="局部放大"><button id="plus" title="放大 · +">+</button><button id="ratio" title="恢复原倍率 · 0">1×</button><button id="minus" title="缩小 · -">−</button></div>
+<button id="reveal" title="显示控件 · H"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<span id="status" hidden></span>
+<dialog id="views" aria-labelledby="viewTitle">
+ <div class="panel-title"><h2 id="viewTitle">山城漫游</h2><button id="exitViews" class="dismiss" aria-label="关闭视角面板"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button></div>
+ <div class="drawerBody"><div id="gallery"></div>
+ <h3>步行路线</h3>
+ <div class="modes"><button data-pick="8">穿楼巷</button><button data-pick="9">登石梯</button><button data-pick="ride">登桥望江</button></div>
+ <label for="districtPicker">按街区浏览</label><select id="districtPicker" aria-label="探索周边街区" title="周边机位 · B，按 Shift+B 反向，G 登桥漫步，V 远近对照"></select>
+ <div class="actions"><button id="orbit" title="高空自动环视 · R"><svg viewBox="0 0 24 24"><path d="M11 17C1 17 -2 9 9 7M15 7C24 8 24 15 16 16M8 14l3 3-3 3M12 5v7"/></svg>自动环视</button><button id="save" title="导出高清 PNG · S"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>保存画面</button></div>
+ <p class="guide">拖动画面环视，滚轮或双指放大至 12 倍<br>V 远近对照　·　G 登桥　·　H 隐藏界面</p></div>
+</dialog>
+<dialog id="cinema" aria-label="嘉陵夜色宣传片"><button class="dismiss" id="exitFilm" aria-label="关闭影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M6 18L18 6"/></svg></button><video id="trailer" preload="metadata" playsinline controls></video></dialog>
+<div id="tip" style="opacity:0" role="status"></div>
+<script>/*app*/</script>
+</body></html>

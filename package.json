@@ -1,0 +1,20 @@
+{
+  "name": "hongyacinema",
+  "version": "1.0.0",
+  "description": "重庆洪崖洞 · 嘉陵夜色 / Procedural WebGL 2",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs",
+    "audit": "node audit.cjs final 01 02 03 04",
+    "web": "node tools/web.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.25.11",
+    "playwright-core": "^1.56.1",
+    "prettier": "^3.5.3",
+    "three": "^0.173.0"
+  },
+  "license": "MIT"
+}
